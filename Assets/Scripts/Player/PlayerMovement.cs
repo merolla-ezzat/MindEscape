@@ -1,83 +1,54 @@
-
 using UnityEngine;
 
 [RequireComponent(typeof(CharacterController))]
 public class PlayerMovement : MonoBehaviour
 {
-    public float moveSpeed = 6f;
-    public float jumpHeight = 1.6f;
+    public float speed = 6f;
+    public float jumpHeight = 1.5f;
     public float gravity = -20f;
-    public float rotationSpeed = 12f;
+    public Transform cam;            // drag the Main Camera here
 
-    public Transform cameraTransform;
-    public AudioClip jumpClip;
+    CharacterController controller;
+    Vector3 velocity;                // only the vertical part is used
 
-    private CharacterController controller;
-    private Vector3 velocity;
-
-    void Start()
+    void Awake()
     {
         controller = GetComponent<CharacterController>();
-
-        if (cameraTransform == null && Camera.main != null)
-            cameraTransform = Camera.main.transform;
     }
 
     void Update()
     {
-        if (cameraTransform == null)
-            return;
+        bool grounded = controller.isGrounded;   // result of LAST frame's Move
 
         float h = Input.GetAxisRaw("Horizontal");
         float v = Input.GetAxisRaw("Vertical");
 
-        Vector3 forward = cameraTransform.forward;
-        Vector3 right = cameraTransform.right;
+        // Move relative to where the camera looks (ignore its tilt)
+        Vector3 forward = cam.forward; forward.y = 0f; forward.Normalize();
+        Vector3 right = cam.right; right.y = 0f; right.Normalize();
+        Vector3 move = (forward * v + right * h).normalized;
 
-        forward.y = 0;
-        right.y = 0;
-
-        Vector3 move = forward.normalized * v + right.normalized * h;
-        move = Vector3.ClampMagnitude(move, 1f);
-
-        if (move != Vector3.zero)
+        // Turn the character toward the movement direction
+        if (move.sqrMagnitude > 0.01f)
         {
-            transform.rotation = Quaternion.Slerp(
-                transform.rotation,
-                Quaternion.LookRotation(move),
-                rotationSpeed * Time.deltaTime
-            );
+            Quaternion look = Quaternion.LookRotation(move);
+            transform.rotation = Quaternion.Slerp(transform.rotation, look, 15f * Time.deltaTime);
         }
 
-        if (Input.GetKeyDown(KeyCode.Space))
-        {
-            Debug.Log("Space Pressed! Grounded: " + controller.isGrounded);
-
-            if (controller.isGrounded)
-            {
-                velocity.y = Mathf.Sqrt(jumpHeight * -2f * gravity);
-
-                if (jumpClip != null)
-                    AudioSource.PlayClipAtPoint(jumpClip, transform.position);
-            }
-        }
-
-        if (controller.isGrounded && velocity.y < 0)
-            velocity.y = -2f;
+        // Gravity and jump
+        if (grounded && velocity.y < 0f) velocity.y = -2f;
+        if (grounded && Input.GetButtonDown("Jump"))
+            velocity.y = Mathf.Sqrt(jumpHeight * -2f * gravity);
 
         velocity.y += gravity * Time.deltaTime;
 
-        Vector3 movement = move * moveSpeed;
-        movement.y = velocity.y;
-
-        controller.Move(movement * Time.deltaTime);
+        // ONE Move call per frame
+        controller.Move((move * speed + Vector3.up * velocity.y) * Time.deltaTime);
     }
 
-    public void Teleport(Vector3 position, Quaternion rotation)
+    // Called after respawn so the player does not keep the falling speed
+    public void ResetVelocity()
     {
-        controller.enabled = false;
-        transform.SetPositionAndRotation(position, rotation);
         velocity = Vector3.zero;
-        controller.enabled = true;
     }
 }

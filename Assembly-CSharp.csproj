@@ -61,11 +61,25 @@
     <Analyzer Include="E:\unity\6000.3.27f1\Editor\Data\Tools\BuildPipeline\Unity.SourceGenerators\Unity.UIToolkit.SourceGenerator.dll" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Assets\Zeuk Games\Characters\Drone Companions Starter Pack\Scripts\DynamoBone\DynamoBone.cs" />
+    <Compile Include="Assets\Scripts\DroneFollow.cs" />
+    <Compile Include="Assets\Scripts\EmotionController.cs" />
     <Compile Include="Assets\Scripts\Player\CameraFollow.cs" />
     <Compile Include="Assets\Scripts\Player\PlayerMovement.cs" />
+    <Compile Include="Assets\Scripts\EmotionObject.cs" />
   </ItemGroup>
   <ItemGroup>
+    <None Include="Assets\Zeuk Games\Characters\Drone Companions Starter Pack\Standard Assets\Effects\Projectors\Shaders\ProjectorLight.shader" />
+    <None Include="Assets\Zeuk Games\Characters\Drone Companions Starter Pack\Standard Assets\Effects\Projectors\Shaders\ProjectorMultiply.shader" />
+    <None Include="Assets\Zeuk Games\Characters\Drone Companions Starter Pack\Standard Assets\Effects\Projectors\Guidelines.txt" />
+    <None Include="Assets\Zeuk Games\Characters\Drone Companions Starter Pack\Standard Assets\Effects\ToonShading\Shaders\ToonLitOutline.shader" />
     <None Include="Assets\Mnostva_Art\Flying_Sci_Fi_Island_city\info_flying_sci_fi_island_city.txt" />
+    <None Include="Assets\Zeuk Games\Characters\Drone Companions Starter Pack\Standard Assets\Effects\GlassRefraction\Shaders\GlassStainedBumpDistort.shader" />
+    <None Include="Assets\Zeuk Games\Characters\Drone Companions Starter Pack\Standard Assets\Effects\ToonShading\Shaders\ToonLit.shader" />
+    <None Include="Assets\Zeuk Games\Characters\Drone Companions Starter Pack\Standard Assets\Effects\ToonShading\Shaders\ToonBasic.shader" />
+    <None Include="Assets\Zeuk Games\Characters\Drone Companions Starter Pack\Standard Assets\Effects\TessellationShaders\Shaders\BumpedSpecularSmooth.shader" />
+    <None Include="Assets\Zeuk Games\Characters\Drone Companions Starter Pack\Standard Assets\Effects\TessellationShaders\Shaders\BumpedSpecularDisplacement.shader" />
+    <None Include="Assets\Zeuk Games\Characters\Drone Companions Starter Pack\Standard Assets\Effects\ToonShading\Shaders\ToonBasicOutline.shader" />
     <None Include="Assets\Mnostva_Art\Flying_Sci_Fi_Island_city\Render_Pipeline\Documentation.txt" />
   </ItemGroup>
   <ItemGroup>

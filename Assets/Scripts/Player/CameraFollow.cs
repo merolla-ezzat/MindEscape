@@ -1,55 +1,30 @@
-
 using UnityEngine;
 
 public class CameraFollow : MonoBehaviour
 {
-    public Transform target;
+    public Transform target;          // the Player
     public float distance = 6f;
-    public float mouseSensitivity = 3f;
-    public float minPitch = -20f;
+    public float height = 1.8f;
+    public float sensitivity = 3f;
+    public float minPitch = -10f;
     public float maxPitch = 60f;
-    public Vector3 focusOffset = new Vector3(0, 1.6f, 0);
-    public LayerMask obstacleMask = ~0;
 
     float yaw;
     float pitch = 20f;
 
-    void Start()
-    {
-        if (target == null)
-        {
-            Debug.LogError("Camera Target is missing!");
-            enabled = false;
-            return;
-        }
-
-        yaw = target.eulerAngles.y;
-
-        Cursor.lockState = CursorLockMode.Locked;
-        Cursor.visible = false;
-    }
-
     void LateUpdate()
     {
-        if (Time.timeScale > 0)
-        {
-            yaw += Input.GetAxis("Mouse X") * mouseSensitivity;
-            pitch -= Input.GetAxis("Mouse Y") * mouseSensitivity;
+        if (Time.timeScale == 0f) return;   // do not rotate while paused
 
-            pitch = Mathf.Clamp(pitch, minPitch, maxPitch);
-        }
+        yaw += Input.GetAxis("Mouse X") * sensitivity;
+        pitch -= Input.GetAxis("Mouse Y") * sensitivity;
+        pitch = Mathf.Clamp(pitch, minPitch, maxPitch);
 
-        Quaternion rotation = Quaternion.Euler(pitch, yaw, 0);
+        Quaternion rotation = Quaternion.Euler(pitch, yaw, 0f);
+        Vector3 focus = target.position + Vector3.up * height;
+        Vector3 desired = focus - rotation * Vector3.forward * distance;
 
-        Vector3 focus = target.position + focusOffset;
-        Vector3 position = focus - rotation * Vector3.forward * distance;
-
-        RaycastHit hit;
-
-        if (Physics.Linecast(focus, position, out hit, obstacleMask, QueryTriggerInteraction.Ignore))
-            position = hit.point + hit.normal * 0.2f;
-
-        transform.position = position;
-        transform.rotation = rotation;
+        transform.position = desired;
+        transform.rotation = Quaternion.LookRotation(focus - desired);
     }
 }
