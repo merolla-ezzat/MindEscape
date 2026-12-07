@@ -84,6 +84,9 @@ public class EmotionController : MonoBehaviour
 
     void Say(string message)
     {
-        Debug.Log(message);   // Day 2: replace with UIManager.Instance.ShowHint(message)
+        if (UIManager.Instance != null)
+            UIManager.Instance.ShowHint(message);
+        else
+            Debug.Log(message);
     }
 }

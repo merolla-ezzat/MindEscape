@@ -8,45 +8,9 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 2630483638721906539, guid: 6bd7a4e8223f7604b99e776c5756ff03, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2630483638721906539, guid: 6bd7a4e8223f7604b99e776c5756ff03, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2630483638721906539, guid: 6bd7a4e8223f7604b99e776c5756ff03, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2827890799888242625, guid: 6bd7a4e8223f7604b99e776c5756ff03, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 1.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 2827890799888242625, guid: 6bd7a4e8223f7604b99e776c5756ff03, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0.4
-      objectReference: {fileID: 0}
-    - target: {fileID: 2827890799888242625, guid: 6bd7a4e8223f7604b99e776c5756ff03, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 8
-      objectReference: {fileID: 0}
     - target: {fileID: 4144121478447108471, guid: 6bd7a4e8223f7604b99e776c5756ff03, type: 3}
       propertyPath: m_Name
       value: FearBridge
-      objectReference: {fileID: 0}
-    - target: {fileID: 8631121027496167783, guid: 6bd7a4e8223f7604b99e776c5756ff03, type: 3}
-      propertyPath: m_Center.x
-      value: 1.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 8631121027496167783, guid: 6bd7a4e8223f7604b99e776c5756ff03, type: 3}
-      propertyPath: m_Center.y
-      value: 0.4
-      objectReference: {fileID: 0}
-    - target: {fileID: 8631121027496167783, guid: 6bd7a4e8223f7604b99e776c5756ff03, type: 3}
-      propertyPath: m_Center.z
-      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 8928432868587299916, guid: 6bd7a4e8223f7604b99e776c5756ff03, type: 3}
       propertyPath: m_LocalPosition.x
@@ -90,7 +54,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9020539341206342737, guid: 6bd7a4e8223f7604b99e776c5756ff03, type: 3}
       propertyPath: revertAfter
-      value: 4
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 9020539341206342737, guid: 6bd7a4e8223f7604b99e776c5756ff03, type: 3}
       propertyPath: requiredEmotion
