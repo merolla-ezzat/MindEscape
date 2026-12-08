@@ -126,3 +126,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MemoryFragment
   memoryIndex: 0
+  collectClip: {fileID: 8300000, guid: d1000000000000000000000000000002, type: 3}

@@ -126,6 +126,7 @@ public class GameManager : MonoBehaviour
         Time.timeScale = 1f;
         state = GameState.Playing;
         timerOn = false;
+        timeLeft = 0f;
 
         SceneManager.LoadScene(sceneName);
     }
@@ -159,5 +160,21 @@ public class GameManager : MonoBehaviour
     public void GoToMenu()
     {
         LoadLevel("MainMenu");
+    }
+
+    /// <summary>
+    /// Plays a 2D sound effect on the persistent GameManager so it survives scene transitions.
+    /// </summary>
+    public void PlayPersistentSFX(AudioClip clip, float volume = 1f)
+    {
+        if (clip == null) return;
+
+        AudioSource src = GetComponent<AudioSource>();
+        if (src == null)
+            src = gameObject.AddComponent<AudioSource>();
+
+        src.spatialBlend = 0f;
+        src.playOnAwake = false;
+        src.PlayOneShot(clip, volume);
     }
 }

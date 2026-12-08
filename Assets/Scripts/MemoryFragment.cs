@@ -4,6 +4,7 @@ using UnityEngine;
 public class MemoryFragment : MonoBehaviour
 {
     public int memoryIndex; // 0, 1 or 2
+    public AudioClip collectClip;
 
     bool collected;
 
@@ -28,9 +29,27 @@ public class MemoryFragment : MonoBehaviour
         if (collected || !other.CompareTag("Player"))
             return;
 
+        if (GameManager.Instance == null)
+            return;
+
         collected = true;
 
+        if (collectClip != null)
+        {
+            Vector3 playPos = Camera.main != null ? Camera.main.transform.position : transform.position;
+            AudioSource.PlayClipAtPoint(collectClip, playPos, 1f);
+        }
+
         GameManager.Instance.CollectMemory(memoryIndex);
+
+        if (GameManager.Instance.MemoryCount == 3)
+        {
+            foreach (LevelExit exit in FindObjectsByType<LevelExit>(FindObjectsSortMode.None))
+            {
+                if (exit.requireAllMemories)
+                    exit.RefreshLockState();
+            }
+        }
 
         gameObject.SetActive(false);
     }

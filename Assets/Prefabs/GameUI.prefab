@@ -3700,6 +3700,8 @@ MonoBehaviour:
   emotionText: {fileID: 1535765058748929831}
   timerText: {fileID: 8244077569413741015}
   hintText: {fileID: 7805447428434817308}
+  sfxSource: {fileID: 0}
+  loseClip: {fileID: 8300000, guid: d1000000000000000000000000000003, type: 3}
   emotionController: {fileID: 0}
 --- !u!1 &8724620317679214352
 GameObject:

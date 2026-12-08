@@ -77,8 +77,8 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_Intensity: 2
-  m_Range: 6
+  m_Intensity: 2.5
+  m_Range: 7
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
   m_CookieSize2D: {x: 0.5, y: 0.5}
@@ -486,6 +486,8 @@ MonoBehaviour:
   maxEnergy: 100
   pulseCost: 35
   regenPerSecond: 12
+  pulseAudio: {fileID: 0}
+  pulseClip: {fileID: 8300000, guid: d1000000000000000000000000000001, type: 3}
   current: 0
   energy: 0
 --- !u!1 &8038757133081805310

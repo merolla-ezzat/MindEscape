@@ -12,6 +12,10 @@ public class EmotionController : MonoBehaviour
     public float pulseCost = 35f;
     public float regenPerSecond = 12f;
 
+    [Header("Audio")]
+    public AudioSource pulseAudio;
+    public AudioClip pulseClip;
+
     public Emotion current = Emotion.Joy;
     public float energy;
 
@@ -28,6 +32,30 @@ public class EmotionController : MonoBehaviour
     {
         energy = maxEnergy;
         beam.enabled = false;
+
+        if (pulseAudio == null)
+            pulseAudio = GetComponent<AudioSource>();
+        if (pulseAudio == null)
+            pulseAudio = gameObject.AddComponent<AudioSource>();
+
+        pulseAudio.spatialBlend = 0f;
+        pulseAudio.playOnAwake = false;
+
+        TrailRenderer trail = GetComponent<TrailRenderer>();
+        if (trail == null)
+        {
+            trail = gameObject.AddComponent<TrailRenderer>();
+            trail.time = 0.4f;
+            trail.startWidth = 0.14f;
+            trail.endWidth = 0f;
+            trail.material = new Material(Shader.Find("Sprites/Default"));
+            Gradient g = new Gradient();
+            g.SetKeys(
+                new[] { new GradientColorKey(Color.white, 0f), new GradientColorKey(Color.white, 1f) },
+                new[] { new GradientAlphaKey(0.45f, 0f), new GradientAlphaKey(0f, 1f) }
+            );
+            trail.colorGradient = g;
+        }
     }
 
     void Update()
@@ -73,6 +101,14 @@ public class EmotionController : MonoBehaviour
         if (target == null) return;
 
         energy -= pulseCost;
+        if (pulseAudio != null)
+        {
+            if (pulseClip != null)
+                pulseAudio.PlayOneShot(pulseClip);
+            else if (pulseAudio.clip != null)
+                pulseAudio.PlayOneShot(pulseAudio.clip);
+        }
+
         beam.startColor = colors[(int)current];
         beam.endColor = colors[(int)current];
         beamEnd = hit.point;
