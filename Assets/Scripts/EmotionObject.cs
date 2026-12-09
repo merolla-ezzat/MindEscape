@@ -12,6 +12,11 @@ public class EmotionObject : MonoBehaviour
     Vector3 fullScale;
     bool shown;
     Coroutine routine;
+    float revertAtTime;
+
+    public bool IsDisappearingPlatform => !startsVisible && revertAfter > 0f;
+    public bool IsActiveNow => shown;
+    public float RemainingTime => (shown && revertAfter > 0f) ? Mathf.Max(0f, revertAtTime - Time.time) : 0f;
 
     void Start()
     {
@@ -42,6 +47,7 @@ public class EmotionObject : MonoBehaviour
         SetShown(!startsVisible);
         if (revertAfter > 0f)
         {
+            revertAtTime = Time.time + revertAfter;
             yield return new WaitForSeconds(revertAfter);
             SetShown(startsVisible);
         }

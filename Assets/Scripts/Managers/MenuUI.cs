@@ -63,12 +63,10 @@ public class MenuUI : MonoBehaviour
         Canvas canvas = FindFirstObjectByType<Canvas>();
         if (canvas == null) return;
 
-        // Style background
         Transform bg = canvas.transform.Find("Background");
         if (bg != null && bg.TryGetComponent(out Image bgImg))
-            bgImg.color = new Color(0.06f, 0.08f, 0.14f, 1f);
+            bgImg.color = new Color(0.05f, 0.04f, 0.12f, 1f);
 
-        // Group existing Main Menu elements under a MainPanel for clean toggling
         mainPanel = CreateContainer(canvas.transform, "MainPanel");
         MoveIfFound(canvas.transform, "TitleText", mainPanel.transform);
         MoveIfFound(canvas.transform, "ObjectiveText", mainPanel.transform);
@@ -76,63 +74,86 @@ public class MenuUI : MonoBehaviour
         MoveIfFound(canvas.transform, "StartButton", mainPanel.transform);
         MoveIfFound(canvas.transform, "QuitButton", mainPanel.transform);
 
-        // Add subtle decorative card behind Main Menu content
-        GameObject card = CreateCard(mainPanel.transform, "MenuCard", new Vector2(820f, 540f), new Color(0.10f, 0.13f, 0.22f, 0.92f));
+        // Deep navy / dark purple semi-transparent card for maximum text contrast
+        GameObject card = CreateCard(mainPanel.transform, "MenuCard", new Vector2(1180f, 760f), new Color(0.07f, 0.06f, 0.16f, 0.94f));
         card.transform.SetAsFirstSibling();
-        CreateAccentBar(card.transform, new Color(0.18f, 0.85f, 0.78f, 1f));
+        CreateTriEmotionBar(card.transform);
 
-        // Style existing texts
+        TMP_FontAsset cleanFont = Resources.Load<TMP_FontAsset>("Fonts & Materials/Roboto-Bold SDF");
+
         TMP_Text title = FindText(mainPanel.transform, "TitleText");
+        TMP_FontAsset font = cleanFont != null ? cleanFont : (title != null ? title.font : null);
         if (title != null)
         {
-            title.text = "MIND ESCAPE";
-            title.fontSize = 64f;
+            if (font != null) title.font = font;
+            title.text = "Welcome to Mind Escape";
+            title.fontSize = 66f;
             title.fontStyle = FontStyles.Bold;
-            title.color = new Color(0.95f, 0.97f, 1f, 1f);
-            title.rectTransform.anchoredPosition = new Vector2(0f, 170f);
+            title.color = new Color(1.00f, 0.89f, 0.30f, 1f);
+            title.extraPadding = true;
+            title.rectTransform.anchoredPosition = new Vector2(0f, 285f);
+            title.rectTransform.sizeDelta = new Vector2(1060f, 90f);
         }
+
+        string story =
+            "Meet <b>Riley Andersen</b>. One day, Riley discovered that some of her most important memories had disappeared. " +
+            "Her emotional world became incomplete, and the memories that once made her who she is were scattered across different emotional worlds.\n\n" +
+            "Now, Riley must travel through these worlds, overcome their challenges, and recover her lost memories. " +
+            "Every memory she collects brings her one step closer to remembering her experiences and restoring her emotional world.\n\n" +
+            "<b>Can you help Riley find her memories again?</b>";
 
         TMP_Text objective = FindText(mainPanel.transform, "ObjectiveText");
         if (objective != null)
         {
-            objective.text = "Navigate Joy, Fear, and Anger. Restore all 3 memories to escape.";
-            objective.fontSize = 24f;
-            objective.color = new Color(0.75f, 0.84f, 0.96f, 1f);
-            objective.rectTransform.anchoredPosition = new Vector2(0f, 95f);
+            if (font != null) objective.font = font;
+            objective.text = story;
+            objective.fontSize = 26f;
+            objective.fontStyle = FontStyles.Bold;
+            objective.lineSpacing = 14f;
+            objective.color = Color.white;
+            objective.extraPadding = true;
+            objective.alignment = TextAlignmentOptions.Center;
+            objective.textWrappingMode = TextWrappingModes.Normal;
+            objective.rectTransform.anchoredPosition = new Vector2(0f, 45f);
+            objective.rectTransform.sizeDelta = new Vector2(1020f, 350f);
         }
 
         TMP_Text controls = FindText(mainPanel.transform, "ControlsText");
         if (controls != null)
         {
-            controls.text = "3 Playable Levels  •  Emotion Drone Abilities  •  Memory Restoration";
-            controls.fontSize = 18f;
-            controls.color = new Color(0.55f, 0.65f, 0.80f, 1f);
-            controls.rectTransform.anchoredPosition = new Vector2(0f, 45f);
+            if (font != null) controls.font = font;
+            controls.text =
+                "<color=#FFD83B>Joy</color>   •   <color=#C38EFF>Fear</color>   •   <color=#FF5C5C>Anger</color>";
+            controls.fontSize = 26f;
+            controls.fontStyle = FontStyles.Bold;
+            controls.color = Color.white;
+            controls.extraPadding = true;
+            controls.rectTransform.anchoredPosition = new Vector2(0f, -165f);
+            controls.rectTransform.sizeDelta = new Vector2(900f, 48f);
         }
 
-        StyleButton(mainPanel.transform, "StartButton", "Start Game", new Vector2(0f, -45f), new Color(0.15f, 0.68f, 0.62f, 1f));
-        StyleButton(mainPanel.transform, "QuitButton", "Quit", new Vector2(0f, -135f), new Color(0.24f, 0.28f, 0.38f, 1f));
+        StyleButton(mainPanel.transform, "StartButton", "Start Game", new Vector2(-170f, -262f), new Color(1.00f, 0.82f, 0.20f, 1f), new Color(0.06f, 0.06f, 0.10f, 1f), font);
+        StyleButton(mainPanel.transform, "QuitButton", "Quit", new Vector2(170f, -262f), new Color(0.24f, 0.25f, 0.38f, 1f), Color.white, font);
 
-        // Build How To Play screen
-        BuildHowToPlayPanel(canvas.transform, title != null ? title.font : null);
+        BuildHowToPlayPanel(canvas.transform, font);
         ShowMainMenu();
     }
 
     void BuildHowToPlayPanel(Transform canvasTransform, TMP_FontAsset font)
     {
         howToPlayPanel = CreateContainer(canvasTransform, "HowToPlayPanel");
-        GameObject card = CreateCard(howToPlayPanel.transform, "HowToPlayCard", new Vector2(980f, 620f), new Color(0.09f, 0.12f, 0.20f, 0.96f));
-        CreateAccentBar(card.transform, new Color(1f, 0.72f, 0.18f, 1f));
+        GameObject card = CreateCard(howToPlayPanel.transform, "HowToPlayCard", new Vector2(1140f, 720f), new Color(0.07f, 0.06f, 0.16f, 0.96f));
+        CreateTriEmotionBar(card.transform);
 
-        CreateTMP(card.transform, "Header", "HOW TO PLAY", 42f, FontStyles.Bold, new Color(0.96f, 0.98f, 1f, 1f),
-            new Vector2(0f, 250f), new Vector2(800f, 60f), TextAlignmentOptions.Center, font);
+        CreateTMP(card.transform, "Header", "HOW TO PLAY", 48f, FontStyles.Bold, new Color(1.00f, 0.89f, 0.30f, 1f),
+            new Vector2(0f, 285f), new Vector2(900f, 70f), TextAlignmentOptions.Center, font);
 
-        // Left column: Controls (matching actual Input System & scripts)
-        GameObject leftCol = CreateCard(card.transform, "ControlsBox", new Vector2(430f, 360f), new Color(0.13f, 0.17f, 0.28f, 0.95f));
-        leftCol.GetComponent<RectTransform>().anchoredPosition = new Vector2(-235f, 15f);
+        // Left column: Controls
+        GameObject leftCol = CreateCard(card.transform, "ControlsBox", new Vector2(490f, 410f), new Color(0.11f, 0.12f, 0.24f, 0.96f));
+        leftCol.GetComponent<RectTransform>().anchoredPosition = new Vector2(-270f, 15f);
 
-        CreateTMP(leftCol.transform, "ControlsTitle", "CONTROLS", 24f, FontStyles.Bold, new Color(0.18f, 0.90f, 0.84f, 1f),
-            new Vector2(0f, 145f), new Vector2(390f, 36f), TextAlignmentOptions.Left, font);
+        CreateTMP(leftCol.transform, "ControlsTitle", "CONTROLS", 28f, FontStyles.Bold, new Color(1.00f, 0.85f, 0.23f, 1f),
+            new Vector2(0f, 165f), new Vector2(440f, 40f), TextAlignmentOptions.Left, font);
 
         string controlsBody =
             "<b>WASD / Arrows</b>  —  Move\n" +
@@ -142,32 +163,57 @@ public class MenuUI : MonoBehaviour
             "<b>1 / 2 / 3</b>  —  Switch Emotion\n" +
             "<b>Esc</b>  —  Pause Game";
 
-        CreateTMP(leftCol.transform, "ControlsBody", controlsBody, 20f, FontStyles.Normal, new Color(0.90f, 0.93f, 0.98f, 1f),
-            new Vector2(0f, -15f), new Vector2(390f, 260f), TextAlignmentOptions.TopLeft, font);
+        CreateTMP(leftCol.transform, "ControlsBody", controlsBody, 23f, FontStyles.Bold, Color.white,
+            new Vector2(0f, -20f), new Vector2(440f, 300f), TextAlignmentOptions.TopLeft, font);
 
         // Right column: Abilities, Memories, Lives, Timer & Goal
-        GameObject rightCol = CreateCard(card.transform, "RulesBox", new Vector2(450f, 360f), new Color(0.13f, 0.17f, 0.28f, 0.95f));
-        rightCol.GetComponent<RectTransform>().anchoredPosition = new Vector2(230f, 15f);
+        GameObject rightCol = CreateCard(card.transform, "RulesBox", new Vector2(520f, 410f), new Color(0.11f, 0.12f, 0.24f, 0.96f));
+        rightCol.GetComponent<RectTransform>().anchoredPosition = new Vector2(265f, 15f);
 
-        CreateTMP(rightCol.transform, "RulesTitle", "ABILITIES & RULES", 24f, FontStyles.Bold, new Color(1f, 0.72f, 0.18f, 1f),
-            new Vector2(0f, 145f), new Vector2(410f, 36f), TextAlignmentOptions.Left, font);
+        CreateTMP(rightCol.transform, "RulesTitle", "ABILITIES & RULES", 28f, FontStyles.Bold, new Color(0.76f, 0.52f, 1.00f, 1f),
+            new Vector2(0f, 165f), new Vector2(470f, 40f), TextAlignmentOptions.Left, font);
 
         string rulesBody =
             "<b>Drone Pulse:</b> Uses Energy (auto-regenerates) to activate emotion objects.\n" +
-            "<b>Emotions:</b> <color=#2EE6D6>1: Joy</color>  |  <color=#FFB803>2: Fear</color>  |  <color=#FF2E94>3: Anger</color>\n" +
+            "<b>Emotions:</b> <color=#FFD83B>1: Joy</color>  |  <color=#C38EFF>2: Fear</color>  |  <color=#FF5C5C>3: Anger</color>\n" +
             "<b>Memories:</b> Collect 1 fragment per level (3 total) to unlock exit gates.\n" +
             "<b>Lives:</b> 3 Lives. Hazards & falls cost 1 life.\n" +
             "<b>Timer:</b> Beat timed levels before time expires!\n" +
-            "<b>Goal:</b> Complete all 3 levels to escape.";
+            "<b>Goal:</b> Help Riley restore all 3 memories to escape.";
 
-        CreateTMP(rightCol.transform, "RulesBody", rulesBody, 18.5f, FontStyles.Normal, new Color(0.90f, 0.93f, 0.98f, 1f),
-            new Vector2(0f, -15f), new Vector2(410f, 265f), TextAlignmentOptions.TopLeft, font);
+        CreateTMP(rightCol.transform, "RulesBody", rulesBody, 21f, FontStyles.Bold, Color.white,
+            new Vector2(0f, -20f), new Vector2(470f, 310f), TextAlignmentOptions.TopLeft, font);
 
-        // Bottom buttons
-        CreateButton(card.transform, "PlayNowButton", "Start Game", new Vector2(150f, -230f), new Vector2(260f, 60f),
-            new Color(0.15f, 0.68f, 0.62f, 1f), font, OnStartGame);
-        CreateButton(card.transform, "BackButton", "Back to Menu", new Vector2(-150f, -230f), new Vector2(260f, 60f),
-            new Color(0.24f, 0.28f, 0.38f, 1f), font, OnBackToMenu);
+        CreateButton(card.transform, "PlayNowButton", "Start Game", new Vector2(170f, -268f), new Vector2(290f, 68f),
+            new Color(1.00f, 0.82f, 0.20f, 1f), new Color(0.06f, 0.06f, 0.10f, 1f), font, OnStartGame);
+        CreateButton(card.transform, "BackButton", "Back to Menu", new Vector2(-170f, -268f), new Vector2(290f, 68f),
+            new Color(0.24f, 0.25f, 0.38f, 1f), Color.white, font, OnBackToMenu);
+    }
+
+    void CreateTriEmotionBar(Transform card)
+    {
+        Color[] colors =
+        {
+            new Color(1.00f, 0.85f, 0.23f, 1f), // Joy
+            new Color(0.61f, 0.32f, 0.88f, 1f), // Fear
+            new Color(0.94f, 0.20f, 0.25f, 1f)  // Anger
+        };
+
+        for (int i = 0; i < 3; i++)
+        {
+            GameObject seg = new GameObject("Accent_" + i, typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+            seg.layer = 5;
+            seg.transform.SetParent(card, false);
+            RectTransform rt = seg.GetComponent<RectTransform>();
+            rt.anchorMin = new Vector2(i / 3f, 1f);
+            rt.anchorMax = new Vector2((i + 1) / 3f, 1f);
+            rt.pivot = new Vector2(0.5f, 1f);
+            rt.anchoredPosition = Vector2.zero;
+            rt.sizeDelta = new Vector2(0f, 8f);
+            Image img = seg.GetComponent<Image>();
+            img.color = colors[i];
+            img.raycastTarget = false;
+        }
     }
 
     GameObject CreateContainer(Transform parent, string name)
@@ -197,22 +243,6 @@ public class MenuUI : MonoBehaviour
         return go;
     }
 
-    void CreateAccentBar(Transform card, Color color)
-    {
-        GameObject bar = new GameObject("AccentBar", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
-        bar.layer = 5;
-        bar.transform.SetParent(card, false);
-        RectTransform rt = bar.GetComponent<RectTransform>();
-        rt.anchorMin = new Vector2(0f, 1f);
-        rt.anchorMax = new Vector2(1f, 1f);
-        rt.pivot = new Vector2(0.5f, 1f);
-        rt.anchoredPosition = Vector2.zero;
-        rt.sizeDelta = new Vector2(0f, 8f);
-        Image barImg = bar.GetComponent<Image>();
-        barImg.color = color;
-        barImg.raycastTarget = false;
-    }
-
     void MoveIfFound(Transform parent, string childName, Transform newParent)
     {
         Transform t = parent.Find(childName);
@@ -225,20 +255,22 @@ public class MenuUI : MonoBehaviour
         return t != null ? t.GetComponent<TMP_Text>() : null;
     }
 
-    void StyleButton(Transform parent, string name, string label, Vector2 pos, Color bgColor)
+    void StyleButton(Transform parent, string name, string label, Vector2 pos, Color bgColor, Color textColor, TMP_FontAsset font)
     {
         Transform t = parent.Find(name);
         if (t == null) return;
         RectTransform rt = t.GetComponent<RectTransform>();
         rt.anchoredPosition = pos;
-        rt.sizeDelta = new Vector2(300f, 64f);
+        rt.sizeDelta = new Vector2(300f, 70f);
         if (t.TryGetComponent(out Image img)) img.color = bgColor;
         TMP_Text txt = t.GetComponentInChildren<TMP_Text>();
         if (txt != null)
         {
+            if (font != null) txt.font = font;
             txt.text = label;
-            txt.fontSize = 26f;
+            txt.fontSize = 30f;
             txt.fontStyle = FontStyles.Bold;
+            txt.color = textColor;
         }
     }
 
@@ -258,11 +290,12 @@ public class MenuUI : MonoBehaviour
         tmp.fontStyle = style;
         tmp.color = color;
         tmp.alignment = align;
+        tmp.extraPadding = true;
         tmp.textWrappingMode = TextWrappingModes.Normal;
         return tmp;
     }
 
-    void CreateButton(Transform parent, string name, string label, Vector2 pos, Vector2 size, Color color,
+    void CreateButton(Transform parent, string name, string label, Vector2 pos, Vector2 size, Color bgColor, Color textColor,
         TMP_FontAsset font, UnityEngine.Events.UnityAction onClick)
     {
         GameObject go = new GameObject(name, typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Button));
@@ -271,9 +304,9 @@ public class MenuUI : MonoBehaviour
         RectTransform rt = go.GetComponent<RectTransform>();
         rt.anchoredPosition = pos;
         rt.sizeDelta = size;
-        go.GetComponent<Image>().color = color;
+        go.GetComponent<Image>().color = bgColor;
         Button btn = go.GetComponent<Button>();
         btn.onClick.AddListener(onClick);
-        CreateTMP(go.transform, "Text", label, 24f, FontStyles.Bold, Color.white, Vector2.zero, size, TextAlignmentOptions.Center, font);
+        CreateTMP(go.transform, "Text", label, 28f, FontStyles.Bold, textColor, Vector2.zero, size, TextAlignmentOptions.Center, font);
     }
 }

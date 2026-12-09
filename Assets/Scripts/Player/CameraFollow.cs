@@ -9,7 +9,7 @@ public class CameraFollow : MonoBehaviour
     public float minPitch = -10f;
     public float maxPitch = 60f;
 
-    float yaw;
+    float yaw = 90f;
     float pitch = 20f;
 
     void LateUpdate()

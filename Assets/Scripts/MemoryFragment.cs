@@ -42,6 +42,9 @@ public class MemoryFragment : MonoBehaviour
 
         GameManager.Instance.CollectMemory(memoryIndex);
 
+        if (UIManager.Instance != null)
+            UIManager.Instance.ShowMemoryNotification(memoryIndex);
+
         if (GameManager.Instance.MemoryCount == 3)
         {
             foreach (LevelExit exit in FindObjectsByType<LevelExit>(FindObjectsSortMode.None))
